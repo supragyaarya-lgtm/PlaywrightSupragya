@@ -34,3 +34,32 @@ await registerbutton.click()
 
 }
 )
+test.only('order placement', async({page})  =>  {
+
+    const userEmail = page.getByPlaceholder('email@example.com')
+    const password = page.getByPlaceholder('enter your passsword')
+    const product = page.locator('.card-body').filter({hasText:"iphone 13 pro"}).getByRole("button",{name:"Add to Cart"})
+    const login = page.getByRole("button",{name:"Login"})
+    const cartButton = page.locator('[routerlink="/dashboard/cart"]')
+    const checkOut = page.getByRole("button",{name:"Checkout"})
+    const country = page.getByPlaceholder("Select Country")
+    const selectIndia = page.locator("span:has-text('India')").nth(1)
+    const placeOrder = page.getByText("PLACE ORDER")
+
+    await page.goto("https://rahulshettyacademy.com/client/#/auth/login")
+    await userEmail.fill('yashu.arya@gmail.com')
+    await password.fill("Happy@12345")
+    login.click()
+    await product.click()
+    await cartButton.click()
+    await expect(page.getByText("iphone 13 pro")).toBeVisible()
+    await checkOut.click()
+    await country.pressSequentially("Ind")
+    await selectIndia.click()
+    await placeOrder.click()
+
+
+
+
+
+})

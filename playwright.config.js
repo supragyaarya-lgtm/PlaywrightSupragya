@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import { trace } from 'node:console';
 
 /**
  * Read environment variables from file.
@@ -30,10 +31,12 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
     use: {
   viewport: null,
-  headless: false
+  headless: false,
+  screenshot: 'on',
+  trace: 'on'
 }
     
   },

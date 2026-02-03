@@ -1,20 +1,63 @@
-import  {test,expect} from '@playwright/test'
+import { test, expect } from '@playwright/test';
 
-test('login & Title check', async ({page}) =>
-{
-
-await page.goto("http://phxtpmman119.snphxprshared1.gbucdsint02phx.oraclevcn.com:8001/tpm/tpm-ui")
-await page.waitForLoadState('networkidle')
-await page.title()
-await expect(page).toHaveTitle("Oracle TPM | Textura Payment Management Login");
-await page.locator("input[aria-label='Username']").fill("gc1")
-await page.locator("input[aria-label='Password']").fill("wert66")
-await page.getByRole('button',{name:"Sign in"}).click()
-await page.waitForLoadState('networkidle')
-await page.getByRole('button',{name:'Tools'}).click()
-await page.locator("a[title='Integration Home']").click()
-
-
-
-}
-);
+test('test', async ({ page }) => {
+  await page.goto('http://phxtpmman119.snphxprshared1.gbucdsint02phx.oraclevcn.com:8001/tpm/tpm-ui');
+  await page.getByRole('textbox', { name: 'Username' }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill('gcdoc');
+  await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Password' }).fill('wert66');
+  await page.getByRole('textbox', { name: 'Password' }).press('Enter');
+  await page.getByRole('link', { name: 'ﱆ one_sub_one_draw' }).click();
+  await page.getByRole('button', { name: 'Draw', exact: true }).click();
+  await page.getByRole('tab', { name: 'Initiate Draw' }).click();
+  //await page.goto('http://phxtpmman119.snphxprshared1.gbucdsint02phx.oraclevcn.com:8001/tpm/tpm-ui?root=legacyPage&contractID=20317&tpmPage=InitiateDraw.psp');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodFrom').click();
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodFrom').press('ControlOrMeta+a');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodFrom').press('ControlOrMeta+c');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodFrom').press('Tab');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodTo').fill('01-Jan-2026');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodTo').press('Home');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#periodTo').fill('11-Jan-2026');
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().locator('#select-all-checkbox-selected1').check();
+  await page.locator('iframe[title="Initiate Draw"]').contentFrame().getByRole('button', { name: 'Save and Notify Selected' }).click();
+  await page.getByRole('button', { name: 'GC First Name GC Last Name' }).click();
+  await page.getByRole('tab', { name: 'Sign Out' }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill('subdoc');
+  await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Password' }).fill('wert66');
+  await page.getByRole('textbox', { name: 'Password' }).press('Enter');
+  await page.getByRole('button', { name: 'My Recent Tasks' }).click();
+  await page.getByRole('row', { name: 'Enter Billing for Draw 4. one_sub_one_draw a minute ago' }).getByRole('link').click();
+  await page.locator('#ui-id-407').click();
+  await page.locator('[id="total-614616_workCompleteThisPeriod_cell_invoice|input"]').fill('10');
+  await page.locator('[id="total-614616_workCompleteThisPeriod_cell_invoice|input"]').press('Tab');
+  await page.getByRole('button', { name: 'Save & Continue' }).click();
+  await page.getByRole('textbox', { name: 'Invoice Number' }).click();
+  await page.getByRole('textbox', { name: 'Invoice Number' }).fill('11122331');
+  await page.getByRole('button', { name: 'Yes, proceed to signing' }).click();
+  await page.getByRole('button', { name: 'Sign Billing Documents' }).click();
+  await page.goto('http://phxtpmman119.snphxprshared1.gbucdsint02phx.oraclevcn.com:8001/tpm/tpm-ui?root=enterInvoice&contractID=235811&drawRequestID=97749&workflowStep=signDocuments');
+  await page.locator('iframe[title="Sign Documents"]').contentFrame().getByRole('button', { name: 'Required - Sign Here' }).click();
+  await page.locator('iframe[title="Sign Documents"]').contentFrame().locator('#action-bar-btn-finish').click();
+  await page.getByRole('button', { name: 'Clear Warning' }).click();
+  await page.getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('button', { name: 'Sub First Name Sub Last Name' }).click();
+  await page.getByRole('tab', { name: 'Sign Out' }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill('gcdoc');
+  await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Password' }).fill('wert66');
+  await page.getByRole('textbox', { name: 'Password' }).press('Enter');
+  await page.getByRole('button', { name: 'My Recent Tasks' }).click();
+  await page.getByRole('link', { name: 'Approve Invoice for Draw' }).click();
+  await page.locator('iframe[title="Manage Invoices"]').contentFrame().locator('#select-all').check();
+  await page.locator('iframe[title="Manage Invoices"]').contentFrame().getByRole('button', { name: 'Reject Selected' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.locator('iframe[title="Manage Invoices"]').contentFrame().getByRole('button', { name: 'Approve Selected' }).click();
+  await page.getByRole('button', { name: 'Integration' }).click();
+  await page.getByRole('tab', { name: 'Generate Project Exports' }).click();
+  await page.locator('[id="assignedTblprojectSelector:48_0"] > .oj-flex').click();
+  await page.getByLabel('Select Record Types').getByText('Invoices').click();
+  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'GC First Name GC Last Name' }).click();
+  await page.getByRole('tab', { name: 'Sign Out' }).click();
+});
